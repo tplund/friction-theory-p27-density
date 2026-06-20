@@ -1,0 +1,130 @@
+{
+  "in_regime_acc_threshold": 0.5,
+  "n_boot": 2000,
+  "substrates": [
+    {
+      "name": "note3_information_overload_meta_llama_3_8b_instruct_lite.with_corrected_cr.jsonl",
+      "model": "meta-llama/Meta-Llama-3-8B-Instruct-Lite",
+      "n": 100,
+      "acc": 0.79,
+      "base_acc": 0.76,
+      "regime": "in-regime",
+      "n_wrong": 21,
+      "base_rate": 0.21,
+      "auroc_density": 0.7890295358649789,
+      "auroc_density_ci": [
+        0.6598897022811475,
+        0.9006299048278059
+      ],
+      "prauc_density": 0.685470265025339,
+      "prauc_baseline": 0.21,
+      "auroc_perplexity": 0.7968655816757082
+    },
+    {
+      "name": "note3_information_overload_qwen25_7b_instruct.with_corrected_cr.jsonl",
+      "model": "Qwen/Qwen2.5-7B-Instruct-Turbo",
+      "n": 200,
+      "acc": 0.76,
+      "base_acc": 0.66,
+      "regime": "in-regime",
+      "n_wrong": 48,
+      "base_rate": 0.24,
+      "auroc_density": 0.907483552631579,
+      "auroc_density_ci": [
+        0.8546669346823751,
+        0.9517829545454545
+      ],
+      "prauc_density": 0.7871945667174165,
+      "prauc_baseline": 0.24,
+      "auroc_perplexity": 0.9089912280701754
+    },
+    {
+      "name": "note3_information_overload_qwen_2_15b_instruct.with_corrected_cr.jsonl",
+      "model": "arize-ai/qwen-2-1.5b-instruct",
+      "n": 200,
+      "acc": 0.255,
+      "base_acc": 0.36,
+      "regime": "crashed/overloaded",
+      "n_wrong": 149,
+      "base_rate": 0.745,
+      "auroc_density": 0.5670482958283984,
+      "auroc_density_ci": [
+        0.46885108246927804,
+        0.660959333057286
+      ],
+      "prauc_density": 0.773916593150191,
+      "prauc_baseline": 0.745,
+      "auroc_perplexity": 0.6108698512962232
+    },
+    {
+      "name": "chain_integration_overload_llama_33_70b_instruct_turbo.jsonl",
+      "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "n": 264,
+      "acc": 0.5643939393939394,
+      "base_acc": 0.5643939393939394,
+      "regime": "in-regime",
+      "n_wrong": 115,
+      "base_rate": 0.4356060606060606,
+      "auroc_density": 0.8937262912168077,
+      "auroc_density_ci": [
+        0.855850109177297,
+        0.9301506807113479
+      ],
+      "prauc_density": 0.8644935223200094,
+      "prauc_baseline": 0.4356060606060606,
+      "auroc_perplexity": 0.8923256492559091
+    },
+    {
+      "name": "chain_integration_overload_qwen25_7b_instruct_turbo.jsonl",
+      "model": "Qwen/Qwen2.5-7B-Instruct-Turbo",
+      "n": 264,
+      "acc": 0.32196969696969696,
+      "base_acc": 0.32196969696969696,
+      "regime": "crashed/overloaded",
+      "n_wrong": 179,
+      "base_rate": 0.678030303030303,
+      "auroc_density": 0.5960565231679263,
+      "auroc_density_ci": [
+        0.5259908649069889,
+        0.6678099961332279
+      ],
+      "prauc_density": 0.7718462883222255,
+      "prauc_baseline": 0.678030303030303,
+      "auroc_perplexity": 0.5920473217219848
+    }
+  ],
+  "pooled": {
+    "auroc": 0.8091766593992248,
+    "ci_by_model": [
+      0.6820563319824768,
+      0.8789657069503026
+    ]
+  },
+  "lomo": [
+    {
+      "held": "note3_information_overload_meta_llama_3_8b_instruct_lite.with_corrected_cr.jsonl",
+      "regime": "in-regime",
+      "lomo_auroc": 0.7890295358649789
+    },
+    {
+      "held": "note3_information_overload_qwen25_7b_instruct.with_corrected_cr.jsonl",
+      "regime": "in-regime",
+      "lomo_auroc": 0.907483552631579
+    },
+    {
+      "held": "note3_information_overload_qwen_2_15b_instruct.with_corrected_cr.jsonl",
+      "regime": "crashed",
+      "lomo_auroc": 0.5670482958283984
+    },
+    {
+      "held": "chain_integration_overload_llama_33_70b_instruct_turbo.jsonl",
+      "regime": "in-regime",
+      "lomo_auroc": 0.8937262912168077
+    },
+    {
+      "held": "chain_integration_overload_qwen25_7b_instruct_turbo.jsonl",
+      "regime": "crashed",
+      "lomo_auroc": 0.5960565231679263
+    }
+  ]
+}

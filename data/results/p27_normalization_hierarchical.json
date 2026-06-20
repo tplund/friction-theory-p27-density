@@ -1,0 +1,59 @@
+{
+  "between": [
+    {
+      "substrate": "chain_integration_overload_llama_33_70b_instruct_turbo",
+      "mean_density": 0.28240569099458224,
+      "acc": 0.5643939393939394,
+      "n": 264
+    },
+    {
+      "substrate": "chain_integration_overload_qwen25_7b_instruct_turbo",
+      "mean_density": 0.44938362727246484,
+      "acc": 0.321969696969697,
+      "n": 264
+    },
+    {
+      "substrate": "note3_information_overload_meta_llama_3_8b_instruct_lite",
+      "mean_density": 0.31058289498943714,
+      "acc": 0.79,
+      "n": 100
+    },
+    {
+      "substrate": "note3_information_overload_qwen25_7b_instruct",
+      "mean_density": 0.35220970334781604,
+      "acc": 0.76,
+      "n": 200
+    },
+    {
+      "substrate": "note3_information_overload_qwen_2_15b_instruct",
+      "mean_density": 0.8785352677160477,
+      "acc": 0.255,
+      "n": 200
+    }
+  ],
+  "spearman_meandensity_acc": -0.7,
+  "pearson_meandensity_acc": -0.758692109688499,
+  "mundlak": {
+    "between_coef": 3.33565934745292,
+    "within_coef": 5.383240857883084,
+    "between_p": 8.874096650480644e-05,
+    "within_p": 0.04005757892133746,
+    "n_clusters": 5
+  },
+  "within_only_pseudoR2": 0.10793872858983533,
+  "between_only_pseudoR2": 0.06668664038888628,
+  "within_z_pseudoR2": 0.12008986805606547,
+  "pooled_auroc_raw": 0.7896491945251939,
+  "pooled_auroc_within_centred": 0.711429566375969,
+  "pooled_auroc_within_z": 0.7225956879844961,
+  "raw_minus_norm_diff": 0.06705350654069775,
+  "raw_minus_norm_ci": [
+    -0.030145617564674043,
+    0.13053782138864745
+  ],
+  "raw_minus_norm_frac_positive": 0.929,
+  "loso_raw_wins": 5,
+  "loso_n": 5,
+  "eta2_model": 0.6959122629504106,
+  "eta2_load_partial": 0.010208401888896823
+}

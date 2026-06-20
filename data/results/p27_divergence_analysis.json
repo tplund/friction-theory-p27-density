@@ -1,0 +1,65 @@
+{
+  "path": "data/results/p27_density_perplexity_divergence.jsonl",
+  "groups": [
+    {
+      "model": "Qwen/Qwen2.5-7B-Instruct-Turbo",
+      "temperature": 0.0,
+      "n": 50,
+      "frac_realised_ne_argmax": 0.0,
+      "spearman_density_ppl": 0.9437214885954381,
+      "pearson_H_nll": 0.9432421002895125,
+      "partial_pearson_H_nll_given_pmax": 0.2460407715803842,
+      "n_tokens": 2330
+    },
+    {
+      "model": "Qwen/Qwen2.5-7B-Instruct-Turbo",
+      "temperature": 0.7,
+      "n": 50,
+      "frac_realised_ne_argmax": 0.10285106253309241,
+      "spearman_density_ppl": 0.7714285714285714,
+      "pearson_H_nll": 0.721723988161598,
+      "partial_pearson_H_nll_given_pmax": 0.31309909785708984,
+      "n_tokens": 2081
+    },
+    {
+      "model": "Qwen/Qwen2.5-7B-Instruct-Turbo",
+      "temperature": 1.0,
+      "n": 50,
+      "frac_realised_ne_argmax": 0.18435106746531305,
+      "spearman_density_ppl": 0.825594237695078,
+      "pearson_H_nll": 0.7296069040337411,
+      "partial_pearson_H_nll_given_pmax": 0.26215842088877517,
+      "n_tokens": 1759
+    },
+    {
+      "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "temperature": 0.0,
+      "n": 50,
+      "frac_realised_ne_argmax": 0.0,
+      "spearman_density_ppl": 0.9375750300120047,
+      "pearson_H_nll": 0.9275667776591923,
+      "partial_pearson_H_nll_given_pmax": 0.033161836869299716,
+      "n_tokens": 1938
+    },
+    {
+      "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "temperature": 0.7,
+      "n": 50,
+      "frac_realised_ne_argmax": 0.13766390140481496,
+      "spearman_density_ppl": 0.8765906362545017,
+      "pearson_H_nll": 0.7210055820329021,
+      "partial_pearson_H_nll_given_pmax": 0.18725677029732102,
+      "n_tokens": 1938
+    },
+    {
+      "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "temperature": 1.0,
+      "n": 50,
+      "frac_realised_ne_argmax": 0.22771999378924437,
+      "spearman_density_ppl": 0.9119327731092437,
+      "pearson_H_nll": 0.7231601638704097,
+      "partial_pearson_H_nll_given_pmax": 0.1598457773895529,
+      "n_tokens": 1712
+    }
+  ]
+}

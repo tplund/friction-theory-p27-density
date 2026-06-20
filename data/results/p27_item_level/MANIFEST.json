@@ -1,0 +1,69 @@
+{
+  "generated_by": "scripts/export_p27_item_level.py",
+  "substrates": [
+    {
+      "substrate_id": "note3_information_overload_meta_llama_3_8b_instruct_lite",
+      "csv": "data/results/p27_item_level\\note3_information_overload_meta_llama_3_8b_instruct_lite.csv",
+      "n": 100
+    },
+    {
+      "substrate_id": "note3_information_overload_qwen25_7b_instruct",
+      "csv": "data/results/p27_item_level\\note3_information_overload_qwen25_7b_instruct.csv",
+      "n": 200
+    },
+    {
+      "substrate_id": "note3_information_overload_qwen_2_15b_instruct",
+      "csv": "data/results/p27_item_level\\note3_information_overload_qwen_2_15b_instruct.csv",
+      "n": 200
+    },
+    {
+      "substrate_id": "chain_integration_overload_llama_33_70b_instruct_turbo",
+      "csv": "data/results/p27_item_level\\chain_integration_overload_llama_33_70b_instruct_turbo.csv",
+      "n": 264
+    },
+    {
+      "substrate_id": "chain_integration_overload_qwen25_7b_instruct_turbo",
+      "csv": "data/results/p27_item_level\\chain_integration_overload_qwen25_7b_instruct_turbo.csv",
+      "n": 264
+    }
+  ],
+  "script_dataset_map": [
+    {
+      "script": "scripts/analyze_density_vs_perplexity.py",
+      "datasets": "note3_information_overload_{llama-3-8B,qwen2.5-7B,qwen2-1.5B}.with_corrected_cr.jsonl + chain_integration_overload_{llama-3.3-70B,qwen2.5-7B}_turbo.jsonl",
+      "purpose": "Finding A (density~perplexity) + B (AUROC) + C (length null)",
+      "auroc_label": "y=1 if NOT correct; score=density (mean per_token_entropy); AUROC=P(score(wrong)>score(correct))",
+      "decoding": "greedy, answer span = first min(len(entropy),len(realised-token-logprobs)) tokens, raw_top_logprobs truncated to 20 per data protocol"
+    },
+    {
+      "script": "scripts/analyze_p27_error_prediction.py",
+      "datasets": "same 5 substrates",
+      "purpose": "STANDS-2: per-substrate AUROC + bootstrap-by-item 95% CI + PR-AUC + pooled bootstrap-by-model CI + leave-one-model-out logistic",
+      "auroc_label": "y=1 if NOT correct; per-substrate roc_auc_score(y, density); regime label = baseline accuracy at min load >= 0.50",
+      "n": "100/200/200/264/264; in-regime={llama-3-8B,qwen2.5-7B-distractor,llama-3.3-70B-chain}, crashed={qwen2-1.5B,qwen2.5-7B-chain}"
+    },
+    {
+      "script": "scripts/analyze_p27_normalization_hierarchical.py",
+      "datasets": "same 5 substrates",
+      "purpose": "STANDS-3: Mundlak within/between logistic + pooled raw-vs-normalised AUROC + density variance components",
+      "model": "logit(wrong) ~ between(model-mean density) + within(model-centred density), cluster-robust SE by model (n_clusters=5, between treated descriptively); variance: density ~ C(model) [+ load], eta^2",
+      "auroc_label": "pooled roc_auc_score(y=wrong, density|within_z|within-centred)"
+    },
+    {
+      "script": "scripts/analyze_lix_vs_density.py",
+      "datasets": "GSM8K (n=400), SimpleQA (n=4326), e2-retrieval (n=783)",
+      "purpose": "Finding D: LIX is not an operational LLM-friction measure (null control)",
+      "note": "candidate replacement = corpus n-gram surprisal (text-only baseline)"
+    },
+    {
+      "script": "scripts/analyze_training_density_trajectory.py",
+      "datasets": "P2E training_trajectory.jsonl (qwen2.5-1.5B, phi-3.5, SmolLM-1.7B; per-token entropy+correct per checkpoint)",
+      "purpose": "Finding E: over-training capacity sign-flip (PRELIMINARY: small n/checkpoint, length/format-collapse confound not ruled out)"
+    },
+    {
+      "script": "scripts/analyze_input_vs_capacity_density.py",
+      "datasets": "e1 knowledge-conflict (qwen2.5-7B base+instruct) + note3 (load x model)",
+      "purpose": "Finding G: input-started vs capacity-started density separable; eta^2 capacity 0.70 vs load 0.01"
+    }
+  ]
+}
